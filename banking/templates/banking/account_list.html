@@ -1,0 +1,13 @@
+{% extends "banking/base.html" %}
+{% block title %}Accounts{% endblock %}
+{% block breadcrumb %}Accounts{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">ACCOUNT DIRECTORY</p><h1>Accounts</h1><p class="muted">Manage simulated customer accounts and account status.</p></div><a class="button button-primary" href="{% url 'banking:account_create' %}">＋ Create account</a></div>
+<div class="simulation-label"><span class="info-icon">i</span> Account balances shown here are simulated values only.</div>
+<section class="panel"><div class="panel-heading"><div><h2>All accounts</h2><p class="muted">{{ accounts|length }} matching account{{ accounts|length|pluralize }}</p></div><form class="search-form" method="get"><input type="search" name="q" value="{{ query }}" placeholder="Account number or customer" aria-label="Search accounts"><button class="button button-secondary" type="submit">Search</button></form></div>
+  <div class="table-wrap"><table><thead><tr><th>ACCOUNT</th><th>CUSTOMER</th><th>TYPE</th><th>BALANCE (SIMULATED)</th><th>STATUS</th><th></th></tr></thead><tbody>
+  {% for account in accounts %}<tr><td><a class="table-link" href="{% url 'banking:account_detail' account.pk %}">{{ account.account_number }}</a><small class="cell-sub">{{ account.created_at|date:"d M Y"|default:"" }}</small></td><td><a class="table-link" href="{% url 'banking:customer_detail' account.customer_id %}">{{ account.customer.customer_name }}</a></td><td>{{ account.account_type }}</td><td class="amount-cell">₹{{ account.balance|floatformat:2 }}</td><td><span class="status-pill {% if account.account_status == 'Active' %}status-active{% else %}status-inactive{% endif %}">{{ account.account_status|default:"Unknown" }}</span></td><td><a class="row-arrow" href="{% url 'banking:account_detail' account.pk %}" aria-label="View account">→</a></td></tr>
+  {% empty %}<tr><td colspan="6"><div class="empty-state">No accounts found.</div></td></tr>{% endfor %}
+  </tbody></table></div>
+</section>
+{% endblock %}

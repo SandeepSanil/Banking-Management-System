@@ -1,0 +1,14 @@
+{% extends "banking/base.html" %}
+{% block title %}{{ customer.customer_name }}{% endblock %}
+{% block breadcrumb %}Customers / Profile{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">CUSTOMER PROFILE</p><h1>{{ customer.customer_name }}</h1><p class="muted">Customer ID #{{ customer.pk }} · Added {{ customer.created_at|date:"d M Y"|default:"date unavailable" }}</p></div><div class="heading-actions"><a class="button button-secondary" href="{% url 'banking:customer_edit' customer.pk %}">Edit details</a><a class="button button-primary" href="{% url 'banking:account_create' %}">＋ Create account</a></div></div>
+<div class="detail-grid">
+  <section class="panel"><div class="panel-heading"><div><h2>Contact information</h2><p class="muted">Customer details on file</p></div></div><dl class="detail-list"><div><dt>Email</dt><dd>{{ customer.email|default:"Not provided" }}</dd></div><div><dt>Phone</dt><dd>{{ customer.phone|default:"Not provided" }}</dd></div><div><dt>Address</dt><dd>{{ customer.address|default:"Not provided" }}</dd></div></dl>
+    {% if not accounts %}<form method="post" action="{% url 'banking:customer_delete' customer.pk %}" class="danger-zone" data-confirm="Delete this customer? This cannot be undone."><span>Delete customer</span>{% csrf_token %}<button class="button button-danger" type="submit">Delete</button></form>{% else %}<p class="inline-note">Customers with associated accounts cannot be deleted.</p>{% endif %}
+  </section>
+  <section class="panel"><div class="panel-heading"><div><h2>Accounts</h2><p class="muted">Linked simulated accounts</p></div><span class="count-pill">{{ accounts|length }}</span></div>
+  <div class="stack-list">{% for account in accounts %}<a class="stack-item" href="{% url 'banking:account_detail' account.pk %}"><span class="account-symbol">▤</span><span class="stack-main"><strong>{{ account.account_number }}</strong><small>{{ account.account_type }} · {{ account.account_status|default:"Status unknown" }}</small></span><strong class="stack-amount">₹{{ account.balance|floatformat:2 }}</strong><span class="row-arrow">→</span></a>{% empty %}<div class="empty-state">No accounts are linked to this customer.</div>{% endfor %}</div>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "banking/base.html" %}
+{% block title %}Account statement{% endblock %}
+{% block breadcrumb %}Accounts / Statement{% endblock %}
+{% block content %}
+<div class="page-heading no-print"><div><p class="eyebrow">ACCOUNT RECORD</p><h1>Account statement</h1><p class="muted">Complete simulated activity statement.</p></div><button class="button button-primary" type="button" onclick="window.print()">Print statement</button></div>
+<section class="panel statement-panel">
+  <div class="statement-brand"><div class="brand-mark">S</div><div><strong>SimBank</strong><small>EDUCATIONAL BANKING SIMULATION</small></div><span class="status-pill status-demo">SIMULATED STATEMENT</span></div>
+  <div class="statement-meta"><div><small>CUSTOMER NAME</small><strong>{{ account.customer.customer_name }}</strong></div><div><small>ACCOUNT NUMBER</small><strong>{{ account.account_number }}</strong></div><div><small>ACCOUNT TYPE</small><strong>{{ account.account_type }}</strong></div><div><small>CURRENT BALANCE · SIMULATED</small><strong>₹{{ account.balance|floatformat:2 }}</strong></div></div>
+  <div class="panel-heading statement-transactions"><div><h2>Transaction activity</h2><p class="muted">Transaction dates and descriptions from the simulated ledger</p></div></div>
+  <div class="table-wrap"><table><thead><tr><th>DATE</th><th>TYPE</th><th>DESCRIPTION</th><th>AMOUNT (SIMULATED)</th></tr></thead><tbody>{% for item in transactions %}<tr><td>{{ item.transaction_date|date:"d M Y, H:i"|default:"—" }}</td><td><strong>{{ item.transaction_type }}</strong></td><td>{{ item.description|default:"—" }}</td><td class="amount-cell">₹{{ item.amount|floatformat:2 }}</td></tr>{% empty %}<tr><td colspan="4"><div class="empty-state">No transactions are recorded for this account.</div></td></tr>{% endfor %}</tbody></table></div>
+  <p class="statement-footnote">This statement is generated for educational use only and is not an official bank document.</p>
+</section>
+{% endblock %}

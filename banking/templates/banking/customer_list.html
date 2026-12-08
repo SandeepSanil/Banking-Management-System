@@ -1,0 +1,16 @@
+{% extends "banking/base.html" %}
+{% block title %}Customers{% endblock %}
+{% block breadcrumb %}Customers{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">CUSTOMER DIRECTORY</p><h1>Customers</h1><p class="muted">Manage customer profiles and their simulated accounts.</p></div><a class="button button-primary" href="{% url 'banking:customer_create' %}">＋ Add customer</a></div>
+<section class="panel">
+  <div class="panel-heading"><div><h2>All customers</h2><p class="muted">{{ customers|length }} matching record{{ customers|length|pluralize }}</p></div>
+    <form class="search-form" method="get"><input type="search" name="q" value="{{ query }}" placeholder="Search name or phone" aria-label="Search customers"><button class="button button-secondary" type="submit">Search</button></form>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th>CUSTOMER</th><th>EMAIL</th><th>PHONE</th><th>ACCOUNTS</th><th>ADDED</th><th></th></tr></thead><tbody>
+  {% for customer in customers %}
+    <tr><td><a class="person-cell" href="{% url 'banking:customer_detail' customer.pk %}"><span class="person-avatar">{{ customer.customer_name|slice:":1"|upper }}</span><strong>{{ customer.customer_name }}</strong></a></td><td>{{ customer.email|default:"—" }}</td><td>{{ customer.phone|default:"—" }}</td><td><span class="count-pill">{{ customer.account_count }}</span></td><td>{{ customer.created_at|date:"d M Y"|default:"—" }}</td><td><a class="row-arrow" href="{% url 'banking:customer_detail' customer.pk %}" aria-label="View customer">→</a></td></tr>
+  {% empty %}<tr><td colspan="6"><div class="empty-state">No customers found. Add your first customer to get started.</div></td></tr>{% endfor %}
+  </tbody></table></div>
+</section>
+{% endblock %}

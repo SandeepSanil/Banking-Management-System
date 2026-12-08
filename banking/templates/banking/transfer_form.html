@@ -1,0 +1,11 @@
+{% extends "banking/base.html" %}
+{% block title %}Transfer funds{% endblock %}
+{% block breadcrumb %}Transfer funds{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">SIMULATED TRANSACTION</p><h1>Transfer funds</h1><p class="muted">Move simulated funds between two active accounts.</p></div></div>
+<div class="simulation-label"><span class="info-icon">i</span> Both account balances and transaction records update together. No real money is involved.</div>
+<section class="panel form-panel"><form method="post" novalidate>{% csrf_token %}{% if form.non_field_errors %}<div class="field-errors">{{ form.non_field_errors }}</div>{% endif %}
+  {% for field in form %}<div class="form-field{% if field.errors %} has-error{% endif %}">{{ field.label_tag }}{{ field }}{% if field.help_text %}<small class="help-text">{{ field.help_text }}</small>{% endif %}{% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>{% endfor %}
+  <div class="form-actions"><button class="button button-primary" type="submit">Confirm simulated transfer</button><a class="button button-secondary" href="{% url 'banking:account_list' %}">Cancel</a></div>
+</form></section>
+{% endblock %}

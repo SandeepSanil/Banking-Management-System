@@ -1,0 +1,60 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Educational banking management simulation">
+  <title>{% block title %}Overview{% endblock %} · SimBank</title>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="{% url 'banking:dashboard' %}">
+        <span class="brand-mark">S</span>
+        <span>Sim<span class="brand-light">Bank</span><small>EDUCATION PORTAL</small></span>
+      </a>
+      <div class="nav-caption">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a href="{% url 'banking:dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}"><span class="nav-icon">⌂</span>Overview</a>
+        <a href="{% url 'banking:customer_list' %}" class="{% if 'customer' in request.resolver_match.url_name %}active{% endif %}"><span class="nav-icon">♙</span>Customers</a>
+        <a href="{% url 'banking:account_list' %}" class="{% if 'account' in request.resolver_match.url_name %}active{% endif %}"><span class="nav-icon">▤</span>Accounts</a>
+        <a href="{% url 'banking:transaction_list' %}" class="{% if 'transaction' in request.resolver_match.url_name %}active{% endif %}"><span class="nav-icon">↔</span>Transactions</a>
+        <a href="{% url 'banking:reports' %}" class="{% if request.resolver_match.url_name == 'reports' %}active{% endif %}"><span class="nav-icon">▥</span>Reports</a>
+      </nav>
+      <div class="nav-caption nav-caption-spaced">SIMULATIONS</div>
+      <nav class="side-nav" aria-label="Simulated banking actions">
+        <a href="{% url 'banking:deposit' %}"><span class="nav-icon">＋</span>Make a deposit</a>
+        <a href="{% url 'banking:withdrawal' %}"><span class="nav-icon">－</span>Make a withdrawal</a>
+        <a href="{% url 'banking:transfer' %}"><span class="nav-icon">⇄</span>Transfer funds</a>
+      </nav>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong>{% block breadcrumb %}Overview{% endblock %}</strong></div>
+        <div class="topbar-right">
+          <span class="mode-badge"><span></span> DEMO ENVIRONMENT</span>
+          <div class="avatar" aria-hidden="true">ED</div>
+        </div>
+      </header>
+      <section class="page-content">
+        {% if messages %}
+          <div class="messages" aria-live="polite">
+            {% for message in messages %}
+              <div class="message message-{{ message.tags|default:'info' }}">{{ message }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+        {% block content %}{% endblock %}
+      </section>
+      <footer class="footer">SimBank · Educational use only <span>All balances and transactions are simulated</span></footer>
+    </main>
+  </div>
+  <script src="{% static 'js/app.js' %}" defer></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

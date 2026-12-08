@@ -1,0 +1,19 @@
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>TRANSACTION</th><th>ACCOUNT</th><th>CUSTOMER</th><th>DATE</th><th>AMOUNT (SIMULATED)</th><th></th></tr></thead>
+    <tbody>
+      {% for item in transactions %}
+      <tr>
+        <td><span class="type-cell"><span class="type-mark {% if 'Deposit' in item.transaction_type or 'In' in item.transaction_type %}type-in{% elif 'Withdrawal' in item.transaction_type or 'Out' in item.transaction_type %}type-out{% else %}type-transfer{% endif %}">{% if 'Deposit' in item.transaction_type or 'In' in item.transaction_type %}↙{% elif 'Withdrawal' in item.transaction_type or 'Out' in item.transaction_type %}↗{% else %}⇄{% endif %}</span><span><strong>{{ item.transaction_type }}</strong><small>Ref #{{ item.transaction_id }}</small></span></span></td>
+        <td><a class="table-link" href="{% url 'banking:account_detail' item.account_id %}">{{ item.account.account_number }}</a></td>
+        <td>{{ item.account.customer.customer_name }}</td>
+        <td>{{ item.transaction_date|date:"d M Y, H:i"|default:"—" }}</td>
+        <td class="amount-cell">₹{{ item.amount|floatformat:2 }}</td>
+        <td><a class="row-arrow" href="{% url 'banking:transaction_detail' item.pk %}" aria-label="View transaction">→</a></td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="6"><div class="empty-state">No transactions recorded yet.</div></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

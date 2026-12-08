@@ -1,0 +1,7 @@
+{% extends "banking/base.html" %}
+{% block title %}Transaction #{{ item.pk }}{% endblock %}
+{% block breadcrumb %}Transactions / Details{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">TRANSACTION RECORD</p><h1>{{ item.transaction_type }}</h1><p class="muted">Reference #{{ item.pk }} · {{ item.transaction_date|date:"d M Y, H:i"|default:"Date unavailable" }}</p></div><a class="button button-secondary" href="{% url 'banking:transaction_list' %}">← Back to transactions</a></div>
+<section class="panel detail-panel"><div class="transaction-amount"><small>AMOUNT · SIMULATED</small><strong>₹{{ item.amount|floatformat:2 }}</strong><span class="status-pill status-demo">SIMULATION</span></div><dl class="detail-list"><div><dt>Transaction type</dt><dd>{{ item.transaction_type }}</dd></div><div><dt>Account number</dt><dd><a class="table-link" href="{% url 'banking:account_detail' item.account_id %}">{{ item.account.account_number }}</a></dd></div><div><dt>Customer</dt><dd>{{ item.account.customer.customer_name }}</dd></div><div><dt>Date and time</dt><dd>{{ item.transaction_date|date:"d M Y, H:i:s"|default:"—" }}</dd></div><div><dt>Description</dt><dd>{{ item.description|default:"No description provided" }}</dd></div></dl></section>
+{% endblock %}
